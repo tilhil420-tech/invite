@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quick Question</title>
+
+<style>
+body{
+text-align:center;
+font-family:Arial;
+margin-top:100px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+margin:10px;
+cursor:pointer;
+}
+</style>
+
+<script>
+function moveButton(){
+var btn = document.getElementById("noBtn");
+
+btn.style.position="absolute";
+btn.style.top=Math.random()*400+"px";
+btn.style.left=Math.random()*400+"px";
+}
+
+function yesResponse(){
+alert("Yaaay! I knew you'd say YES! 🎉");
+}
+
+function noResponse(){
+alert("Oops! You can't say no 😜");
+}
+</script>
+
+</head>
+
+<body>
+
+<h2>Will you go out with me? 😏</h2>
+
+<button onclick="yesResponse()">Yes</button>
+
+<button id="noBtn" onmouseover="moveButton()" onclick="noResponse()">No</button>
+
+</body>
+</html>use
