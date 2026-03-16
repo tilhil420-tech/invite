@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Quick Question</title>
+<title>Question for You</title>
 
 <style>
 body{
@@ -10,41 +10,52 @@ font-family:Arial;
 margin-top:100px;
 }
 
-button{
+#yesBtn{
+font-size:20px;
 padding:10px 20px;
-font-size:18px;
-margin:10px;
-cursor:pointer;
+}
+
+#noBtn{
+font-size:20px;
+padding:10px 20px;
 }
 </style>
 
 <script>
-function moveButton(){
-var btn = document.getElementById("noBtn");
 
-btn.style.position="absolute";
-btn.style.top=Math.random()*400+"px";
-btn.style.left=Math.random()*400+"px";
+let yesSize = 20;
+let noSize = 20;
+
+function noClick(){
+
+yesSize += 10;
+noSize -= 5;
+
+document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+document.getElementById("noBtn").style.fontSize = noSize + "px";
+
+if(noSize <= 5){
+document.getElementById("noBtn").style.display="none";
 }
 
-function yesResponse(){
-alert("Yaaay! I knew you'd say YES! 🎉");
+document.getElementById("question").innerHTML="Are you sure? 😏";
 }
 
-function noResponse(){
-alert("Oops! You can't say no 😜");
+function yesClick(){
+document.body.innerHTML="<h1>YAAAY! I knew you'd say YES ❤️🎉</h1>";
 }
+
 </script>
 
 </head>
 
 <body>
 
-<h2>Will you go out with me? 😏</h2>
+<h2 id="question">Will you go out with me? 😊</h2>
 
-<button onclick="yesResponse()">Yes</button>
+<button id="yesBtn" onclick="yesClick()">YES</button>
 
-<button id="noBtn" onmouseover="moveButton()" onclick="noResponse()">No</button>
+<button id="noBtn" onclick="noClick()">NO</button>
 
 </body>
-</html>use
+</html>
