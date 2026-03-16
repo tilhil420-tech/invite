@@ -1,48 +1,93 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Question for You</title>
+<title>Special Question</title>
 
 <style>
+
 body{
 text-align:center;
 font-family:Arial;
 margin-top:100px;
+background:#ffe6f0;
+}
+
+button{
+padding:12px 25px;
+font-size:20px;
+margin:10px;
+cursor:pointer;
+border:none;
+border-radius:8px;
 }
 
 #yesBtn{
-font-size:20px;
-padding:10px 20px;
+background:#ff4d6d;
+color:white;
 }
 
 #noBtn{
-font-size:20px;
-padding:10px 20px;
+background:#444;
+color:white;
 }
+
+.heart{
+position:fixed;
+color:red;
+font-size:30px;
+animation:float 3s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-800px);}
+}
+
 </style>
 
 <script>
 
-let yesSize = 20;
-let noSize = 20;
+let yesSize = 20
+let noSize = 20
 
 function noClick(){
 
-yesSize += 10;
-noSize -= 5;
+yesSize += 10
+noSize -= 5
 
-document.getElementById("yesBtn").style.fontSize = yesSize + "px";
-document.getElementById("noBtn").style.fontSize = noSize + "px";
+document.getElementById("yesBtn").style.fontSize = yesSize + "px"
+document.getElementById("noBtn").style.fontSize = noSize + "px"
+
+document.getElementById("question").innerHTML="Are you REALLY sure? 😏"
 
 if(noSize <= 5){
-document.getElementById("noBtn").style.display="none";
+document.getElementById("noBtn").style.display="none"
 }
 
-document.getElementById("question").innerHTML="Are you sure? 😏";
 }
 
 function yesClick(){
-document.body.innerHTML="<h1>YAAAY! I knew you'd say YES ❤️🎉</h1>";
+
+document.body.innerHTML="<h1>I knew you'd say YES! ❤️🎉</h1>"
+
+setInterval(createHeart,200)
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{heart.remove()},3000)
+
 }
 
 </script>
@@ -51,7 +96,7 @@ document.body.innerHTML="<h1>YAAAY! I knew you'd say YES ❤️🎉</h1>";
 
 <body>
 
-<h2 id="question">Will you go out with me? 😊</h2>
+<h2 id="question">Do you like surprises? 😊</h2>
 
 <button id="yesBtn" onclick="yesClick()">YES</button>
 
